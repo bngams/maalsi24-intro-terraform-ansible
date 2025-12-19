@@ -1,0 +1,21 @@
+---
+- name: Deploy nginx container
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  tasks:
+    - name: Pull nginx docker image
+      community.docker.docker_image:
+        name: nginx:1.29.4-alpine-slim
+        source: pull
+        state: present
+
+    - name: Start nginx container
+      community.docker.docker_container:
+        name: nginx-ansible
+        image: nginx:1.29.4-alpine-slim
+        state: started
+        ports:
+          - "8888:80"
+        restart_policy: unless-stopped
